@@ -1,0 +1,19 @@
+name: reno
+dependencies:
+  - python=3.6.*   
+  - scipy=1.4.*
+  - pytest=4.3.*
+  - numpy=1.16.*
+  - h5py=2.9.*
+  - typing=3.6.*
+  - PyYAML=5.1.*
+  - recommonmark=0.6.*
+  - sphinx_rtd_theme=0.4.*
+  - pip
+  - pip:
+    - opt_einsum==3.2.1
+    - qutip==4.4.1
+    - primme==3.1.0
+    - cupy-cuda100
+
+

@@ -29,3 +29,28 @@ build/
 dist/
 *egg-info/
 .coverage*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Development environment
+.idea/
+.vscode/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Package build
+*.egg-info/
+build/
+dist/
+
+# Temporary files
+*~
+*.bak
+
+# Local synchronization scripts
+/sync_dirac
+/sync_fermi
+/sync_paracloud

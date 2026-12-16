@@ -438,6 +438,21 @@ def _sum(mps_list, compress=True, temp_m_trunc=None):
         new_mps.compress(temp_m_trunc=temp_m_trunc)
     return new_mps
 
+#2024_10_17
+def iterative_sum(mps_list, compress=True, temp_m_trunc=None):
+    assert len(mps_list) != 0
+    mps_queue = deque(mps_list)
+    print("mps_queue",len(mps_queue))
+    if len(mps_queue) > 1:
+        for i in range(len(mps_queue)):
+            new_mps = reduce(lambda mps1, mps2: mps1.add(mps2), mps_list)
+            if compress and not mps_list[0].compress_add:
+                new_mps.canonicalise(equal_distr=True).compress(equal_distr=True,check_normalize=False)
+                new_mps.compress(temp_m_trunc=temp_m_trunc)
+    else:
+        new_mps.canonicalise(equal_distr=True).compress(equal_distr=True,check_normalize=False)
+        new_mps.compress(temp_m_trunc=temp_m_trunc)
+    return new_mps
 
 def cvec2cmat(c, qn_mask, nroots=1):
     # recover good quantum number vector c to matrix format
