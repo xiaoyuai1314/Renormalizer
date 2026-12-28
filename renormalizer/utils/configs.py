@@ -384,6 +384,9 @@ class EvolveConfig:
         ivp_solver="krylov",
         force_ovlp=True,
         normalize=None,
+        arnoldi_m=30,
+        arnoldi_tol=1e-12,
+        arnoldi_max_depth=10,
     ):
 
         self.method = method
@@ -407,6 +410,9 @@ class EvolveConfig:
         self.ivp_rtol: float = ivp_rtol
         self.ivp_atol: float = ivp_atol
         self.ivp_solver : str = ivp_solver
+        self.arnoldi_m = arnoldi_m
+        self.arnoldi_tol = arnoldi_tol
+        self.arnoldi_max_depth = arnoldi_max_depth
         # the EOM has already considered the non-orthogonality of the left and right
         # renormalized basis, see arXiv:1907.12044
         self.force_ovlp: bool = force_ovlp
