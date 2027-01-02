@@ -49,11 +49,16 @@ def _local_exponential(config):
     """Return a signed exponential action, or None for solve_ivp."""
     if config.ivp_solver == "krylov":
         return expm_krylov
+
     if config.ivp_solver == "arnoldi":
-        if xp is not np:
-            raise NotImplementedError("TDVP Arnoldi currently requires the NumPy backend")
-        return partial(expm_arnoldi, m=config.arnoldi_m, tol=config.arnoldi_tol,
-                       max_depth=config.arnoldi_max_depth)
+        return partial(
+            expm_arnoldi,
+            xp=xp,
+            m=config.arnoldi_m,
+            tol=config.arnoldi_tol,
+            max_depth=config.arnoldi_max_depth,
+        )
+
     return None
 
 
